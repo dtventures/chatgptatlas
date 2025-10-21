@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💪 Workout Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💪 Workout Tracker</h1>
+            <p class="tagline">Track your gains, one rep at a time!</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="exercises">Exercises</button>
+            <button class="tab-button" data-tab="history">History</button>
+            <button class="tab-button" data-tab="stats">Stats</button>
+        </div>
+
+        <!-- Exercises Tab -->
+        <div class="tab-content active" id="exercises-tab">
+            <div class="search-bar">
+                <input type="text" id="search" placeholder="🔍 Search exercises...">
+                <select id="filter-category">
+                    <option value="all">All Categories</option>
+                    <option value="chest">Chest</option>
+                    <option value="back">Back</option>
+                    <option value="legs">Legs</option>
+                    <option value="shoulders">Shoulders</option>
+                    <option value="biceps">Biceps</option>
+                    <option value="triceps">Triceps</option>
+                    <option value="core">Core</option>
+                </select>
+            </div>
+
+            <div id="exercises-list" class="exercises-grid"></div>
+        </div>
+
+        <!-- History Tab -->
+        <div class="tab-content" id="history-tab">
+            <div class="date-selector">
+                <button id="prev-day">←</button>
+                <span id="selected-date"></span>
+                <button id="next-day">→</button>
+                <button id="today-btn">Today</button>
+            </div>
+            <div id="history-list" class="history-container"></div>
+        </div>
+
+        <!-- Stats Tab -->
+        <div class="tab-content" id="stats-tab">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Workouts</h3>
+                    <p class="stat-number" id="total-workouts">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Exercises</h3>
+                    <p class="stat-number" id="total-exercises">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Current Streak</h3>
+                    <p class="stat-number" id="current-streak">0 days</p>
+                </div>
+            </div>
+            <div class="top-exercises">
+                <h3>Top Exercises</h3>
+                <div id="top-exercises-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for logging exercise -->
+    <div id="exercise-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-exercise-name"></h2>
+            <div class="modal-body">
+                <div class="sets-container" id="sets-container">
+                    <div class="set-row">
+                        <label>Set 1:</label>
+                        <input type="number" class="reps-input" placeholder="Reps" min="1">
+                        <input type="number" class="weight-input" placeholder="Weight (lbs)" min="0" step="5">
+                    </div>
+                </div>
+                <button id="add-set-btn" class="btn-secondary">+ Add Set</button>
+                <div class="modal-actions">
+                    <button id="save-exercise-btn" class="btn-primary">Save Workout</button>
+                    <button id="cancel-btn" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="exercises.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
